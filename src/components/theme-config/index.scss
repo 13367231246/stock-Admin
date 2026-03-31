@@ -1,0 +1,455 @@
+.theme-config-content {
+  padding: 1.5rem;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color-lighter);
+
+  .drawer-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color-primary);
+  }
+
+  .close-icon {
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-color-secondary);
+    transition: color 0.3s;
+
+    &:hover {
+      color: var(--text-color-primary);
+    }
+  }
+}
+
+// 确保抽屉内容区域样式正确
+:deep(.el-drawer__body) {
+  padding: 0;
+  overflow-y: auto;
+}
+
+// 隐藏 Element Plus 默认的关闭按钮
+:deep(.el-drawer__header) {
+  .el-drawer__close-btn {
+    display: none !important;
+  }
+  
+  // 也隐藏可能的其他关闭按钮
+  button.el-drawer__close-btn {
+    display: none !important;
+  }
+}
+
+// 全局隐藏 drawer 的默认关闭按钮
+.el-drawer {
+  :deep(.el-drawer__header) {
+    .el-drawer__close-btn {
+      display: none !important;
+    }
+  }
+}
+
+.config-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color-lighter);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .config-label {
+    font-size: 0.875rem;
+    color: var(--text-color-primary);
+    font-weight: 500;
+  }
+
+  .config-value {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.layout-options {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  .layout-option {
+    position: relative;
+    width: 3rem;
+    height: 2.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &:hover {
+      border-color: var(--primary-color);
+    }
+
+    &.active {
+      border-color: var(--primary-color);
+
+      .check-icon {
+        display: block;
+      }
+    }
+
+    .layout-preview {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      position: relative;
+
+      .preview-sidebar {
+        background-color: var(--primary-color, #409eff);
+        border-radius: 0.125rem;
+      }
+
+      .preview-content {
+        background-color: #e4e7ed;
+        border-radius: 0.125rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.125rem;
+        padding: 0.125rem;
+        
+        .content-block {
+          background-color: #c0c4cc;
+          border-radius: 0.0625rem;
+          flex: 1 1 45%;
+          min-width: 0;
+        }
+      }
+
+      &.preview-default {
+        .preview-sidebar {
+          width: 30%;
+          height: 100%;
+          margin-right: 0.125rem;
+        }
+
+        .preview-content {
+          flex: 1;
+          height: 100%;
+        }
+      }
+
+      &.preview-top {
+        flex-direction: column;
+
+        .preview-sidebar {
+          width: 100%;
+          height: 20%;
+          margin-bottom: 0.125rem;
+        }
+
+        .preview-content {
+          flex: 1;
+          width: 100%;
+        }
+      }
+
+      &.preview-mix {
+        .preview-sidebar {
+          width: 25%;
+          height: 100%;
+          margin-right: 0.125rem;
+        }
+
+        .preview-content {
+          flex: 1;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          padding: 0;
+          gap: 0.125rem;
+          background-color: transparent;
+          position: relative;
+
+          // 顶部红色条
+          &::before {
+            content: '';
+            width: 100%;
+            height: 20%;
+            background-color: var(--primary-color, #409eff);
+            border-radius: 0.125rem;
+            flex-shrink: 0;
+          }
+
+          // 下方灰色内容区域
+          &::after {
+            content: '';
+            flex: 1;
+            background-color: #e4e7ed;
+            border-radius: 0.125rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.125rem;
+            padding: 0.125rem;
+            position: relative;
+            
+            // 创建内容块
+            &::before {
+              content: '';
+              width: 45%;
+              height: 45%;
+              background-color: #c0c4cc;
+              border-radius: 0.0625rem;
+            }
+            &::after {
+              content: '';
+              width: 45%;
+              height: 45%;
+              background-color: #c0c4cc;
+              border-radius: 0.0625rem;
+            }
+          }
+          
+          // 隐藏实际的内容块
+          .content-block {
+            display: none;
+          }
+        }
+      }
+
+      &.preview-left {
+        .preview-sidebar {
+          width: 35%;
+          height: 100%;
+          margin-right: 0.125rem;
+        }
+
+        .preview-content {
+          flex: 1;
+          height: 100%;
+        }
+      }
+
+      &.preview-right {
+        .preview-sidebar {
+          display: none;
+        }
+
+        .preview-content {
+          width: 100%;
+          height: 100%;
+          position: relative;
+          background-color: #e4e7ed;
+          padding: 0;
+          
+          // 左上角小的红色矩形块
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0.125rem;
+            left: 0.125rem;
+            width: 25%;
+            height: 25%;
+            background-color: var(--primary-color, #409eff);
+            border-radius: 0.125rem;
+            z-index: 1;
+          }
+        }
+      }
+
+      &.preview-only-content {
+        .preview-sidebar {
+          display: none;
+        }
+        
+        .preview-content {
+          width: 100%;
+          height: 100%;
+          position: relative;
+          background-color: #e4e7ed;
+          padding: 0;
+          
+          // 顶部小的红色条
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0.125rem;
+            left: 0.125rem;
+            width: 60%;
+            height: 15%;
+            background-color: var(--primary-color, #409eff);
+            border-radius: 0.125rem;
+            z-index: 1;
+          }
+          
+          // 内容块正常显示
+          .content-block {
+            display: block;
+          }
+        }
+      }
+    }
+
+    // 暗黑模式下预览元素使用更亮的颜色
+    [data-theme='dark'] & {
+      .layout-preview {
+        .preview-sidebar {
+          // 暗黑模式下侧边栏仍然使用主题色
+          background-color: var(--primary-color, #409eff);
+        }
+
+        .preview-content {
+          // 暗黑模式下内容区域使用更亮的灰色
+          background-color: rgba(255, 255, 255, 0.15);
+          
+          .content-block {
+            background-color: rgba(255, 255, 255, 0.25);
+          }
+        }
+
+        &.preview-mix {
+          .preview-content {
+            &::before {
+              // 顶部红色条使用主题色
+              background-color: var(--primary-color, #409eff);
+            }
+
+            &::after {
+              background-color: rgba(255, 255, 255, 0.15);
+              
+              &::before,
+              &::after {
+                background-color: rgba(255, 255, 255, 0.25);
+              }
+            }
+          }
+        }
+        
+        &.preview-right {
+          .preview-content {
+            background-color: rgba(255, 255, 255, 0.15);
+            
+            &::before {
+              // 左上角红色块使用主题色
+              background-color: var(--primary-color, #409eff);
+            }
+          }
+        }
+        
+        &.preview-only-content {
+          .preview-content {
+            background-color: rgba(255, 255, 255, 0.15);
+            
+            &::before {
+              // 顶部红色条使用主题色
+              background-color: var(--primary-color, #409eff);
+            }
+          }
+        }
+      }
+    }
+
+    .check-icon {
+      position: absolute;
+      top: -0.5rem;
+      right: -0.5rem;
+      width: 1rem;
+      height: 1rem;
+      background-color: var(--primary-color);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+  }
+}
+
+.quick-color-options {
+  display: flex;
+  gap: 0.5rem;
+
+  .color-option {
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    &.active {
+      // 选中时只显示 check-icon，不显示边框
+    }
+
+    .check-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 0.625rem;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.sidebar-bg-color-options {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+
+  .sidebar-bg-color-option {
+    position: relative;
+    width: 3rem;
+    height: 2rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    &:hover {
+      transform: scale(1.05);
+      border-color: var(--primary-color);
+    }
+
+    &.active {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb, 64, 158, 255), 0.2);
+    }
+
+    .check-icon {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      color: #fff;
+      font-size: 0.75rem;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      z-index: 2;
+    }
+
+    .color-name {
+      font-size: 0.625rem;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      font-weight: 500;
+      z-index: 1;
+    }
+  }
+}
+

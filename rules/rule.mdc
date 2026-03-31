@@ -1,0 +1,1021 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+
+# 项目贡献指南
+
+## 开发规范
+
+### 环境要求
+
+- Node.js >= 14.0.0
+- 必须使用 cnpm 作为包管理器 [[memory:4561525]]
+  - 严禁使用 npm 或 yarn 安装依赖
+  - 如遇到 cnpm 安装失败，请先清除缓存：`cnpm clear`
+  - 删除 node_modules 后重新安装：`rm -rf node_modules && cnpm install`
+  - 我使用的是 Win11 系统 使用命令行时注意区分
+
+### 代码风格
+
+- 使用 Prettier 进行代码格式化
+- 缩进使用 2 个空格
+- 文件末尾保留一个空行
+- 使用分号结束语句
+- 优先使用 const，其次是 let，避免使用 var
+
+### 文件命名规范
+
+#### 组件和页面命名
+
+- **文件夹命名**：使用 kebab-case（小写字母，连字符连接）
+  - 组件：`user-table`、`data-picker`
+  - 页面：`user-management`、`order-list`
+- **Vue 文件**：统一命名为 `index.vue`
+- **样式文件**：统一命名为 `index.scss`
+
+#### 其他文件命名
+
+- **JavaScript/TypeScript 文件**：使用 kebab-case（小写字母，连字符连接）
+  - API 文件：`user-api.js`、`auth-api.js`
+  - 工具函数文件：`format-date.js`、`request.js`
+  - Store 文件：`user-store.js`、`theme-store.js`
+  - 类型定义文件：`user.types.js`
+- 数据库文件使用描述性名称：`bookmarks.db`
+- 上传文件使用时间戳：`file-{timestamp}-{random}.{ext}`
+- 图表文件使用前缀：`chart_{timestamp}_{random}.{ext}`
+
+### 技术栈
+
+- **Vue 3.x** - 渐进式 JavaScript 框架
+- **Vite** - 下一代前端构建工具
+- **Pinia** - Vue 3 官方推荐的状态管理库
+- **Element Plus** - 基于 Vue 3 的组件库
+- **Vue-Echarts** - Vue 3 的 ECharts 图表组件封装
+
+### Vue 组件规范
+
+#### 组件定义方式
+
+- **所有组件和页面必须以文件夹形式定义**，文件夹内包含：
+  - `index.vue` - 组件主文件
+  - `index.scss` - 样式文件（必须）
+  - 其他相关文件（如类型定义、工具函数等）
+
+#### 组件示例结构
+
+```text
+src/
+  ├── components/
+  │   └── user-table/
+  │       ├── index.vue      # 组件主文件
+  │       └── index.scss     # 组件样式文件
+  └── views/
+      └── user-management/
+          ├── index.vue      # 页面主文件
+          └── index.scss     # 页面样式文件
+```
+
+#### 组件代码规范
+
+- **必须使用 `<script setup>` 语法糖**，严禁使用 Options API
+- 组件采用单文件组件（SFC）格式：`<template>`、`<script setup>`、`<style>`
+- **样式必须使用 `@import` 引入同级目录的 `index.scss` 文件**
+- 样式单位优先使用 `rem` 或 `px`，配合全局字体大小配置
+
+#### 组件代码示例
+
+```vue
+<template>
+  <div class="user-table">
+    <!-- 组件内容 -->
+  </div>
+</template>
+
+<script setup>
+// 组件逻辑
+</script>
+
+<style lang="scss" scoped>
+@import './index.scss';
+</style>
+```
+
+### 命名规范
+
+- **文件夹名**：使用 kebab-case（小写字母，连字符连接）
+- **组件名**：使用 PascalCase（首字母大写），与文件夹名对应
+  - 文件夹：`user-table` → 组件名：`UserTable`
+- **变量名**：使用 camelCase（首字母小写）
+- **函数名**：使用 camelCase（首字母小写）
+- **常量名**：使用 UPPER_SNAKE_CASE（大写字母，下划线连接）
+- **CSS 类名**：**必须使用 kebab-case（小写字母，用 `-` 连接）**
+  - ✅ 正确：`user-table`、`data-picker`、`page-header`
+  - ❌ 错误：`userTable`（camelCase）、`UserTable`（PascalCase）、`user_table`（snake_case）
+- **API 函数名**：使用 camelCase，如 `getUserList`、`login`
+- **Pinia Store ID**：使用 kebab-case，如 `'user-store'`、`'theme-store'`
+
+### 问题分析
+
+- 每次提出的问题注意需要同时检查是前端还是后端后端的问题再更改
+- 不要删数据库 也不要强制重建 要写容错代码 没有的字段就创建 有的就直接走逻辑
+
+### 项目结构规范
+
+#### 前端项目结构（Vue3 + Vite）
+
+```text
+frontend/
+  ├── public/                    # 静态资源目录
+  ├── src/
+  │   ├── assets/               # 静态资源文件
+  │   │   ├── images/          # 图片资源
+  │   │   ├── icons/           # 图标资源
+  │   │   └── fonts/           # 字体文件
+  │   ├── components/           # 公共组件（文件夹形式）
+  │   │   ├── user-table/
+  │   │   │   ├── index.vue
+  │   │   │   └── index.scss
+  │   │   └── ...
+  │   ├── views/                # 页面组件（文件夹形式）
+  │   │   ├── dashboard/
+  │   │   │   ├── index.vue
+  │   │   │   └── index.scss
+  │   │   └── ...
+  │   ├── layouts/              # 布局组件（文件夹形式）
+  │   │   ├── default/
+  │   │   │   ├── index.vue
+  │   │   │   └── index.scss
+  │   │   └── ...
+  │   ├── router/               # 路由配置
+  │   │   └── index.ts
+  │   ├── stores/               # Pinia 状态管理
+  │   │   ├── modules/         # 状态模块
+  │   │   │   ├── user-store.js
+  │   │   │   └── theme-store.js
+  │   │   └── index.js
+  │   ├── api/                  # API 接口封装
+  │   │   ├── request.js       # 请求封装基础方法
+  │   │   ├── modules/         # API 模块
+  │   │   │   ├── user-api.js
+  │   │   │   ├── auth-api.js
+  │   │   │   └── ...
+  │   │   └── index.js         # API 统一导出
+  │   ├── utils/                # 工具函数
+  │   │   ├── format-date.js
+  │   │   └── ...
+  │   ├── styles/               # 全局样式
+  │   │   ├── variables.scss   # SCSS 变量
+  │   │   ├── mixins.scss      # SCSS 混入
+  │   │   ├── theme.scss       # 主题配置
+  │   │   └── index.scss       # 样式入口
+  │   ├── composables/          # 组合式函数
+  │   │   ├── use-theme.js
+  │   │   └── ...
+  │   ├── App.vue               # 根组件
+  │   └── main.ts               # 入口文件
+  ├── .env.development          # 开发环境变量
+  ├── .env.production           # 生产环境变量
+  ├── vite.config.js            # Vite 配置
+  └── package.json
+```
+
+#### 后端项目结构
+
+```text
+server/
+  ├── src/
+  │   ├── controllers/          # 控制器
+  │   ├── middleware/           # 中间件
+  │   ├── models/               # 数据模型
+  │   ├── routes/               # 路由配置
+  │   └── utils/                # 工具函数
+```
+
+### 注释规范
+
+- 文件顶部必须包含文件说明注释
+- 公共函数必须包含函数说明注释
+- 复杂的业务逻辑必须包含详细的注释
+- 注释应该说明代码的"为什么"而不是"是什么"
+
+示例：
+
+```javascript
+/**
+ * @description 用户认证中间件
+ * @param {Object} req - 请求对象
+ * @param {Object} res - 响应对象
+ * @param {Function} next - 下一个中间件
+ */
+```
+
+### 安全规范
+
+- 敏感信息（密钥、密码等）必须使用环境变量
+- API 接口必须进行权限验证
+- 用户输入必须进行验证和转义
+- 使用 HTTPS 进行通信
+- 定期更新依赖包，修复安全漏洞
+
+### 依赖管理规范
+
+1. 添加新依赖
+
+   ```bash
+   # 添加生产依赖
+   cnpm install package-name --save
+
+   # 添加开发依赖
+   cnpm install package-name --save-dev
+   ```
+
+### 开发环境配置
+
+#### 环境变量配置
+
+- 开发环境：`.env.development`
+- 生产环境：`.env.production`
+- 环境变量必须以 `VITE_` 开头才能在客户端访问
+- 敏感信息禁止写入环境变量文件，应通过后端接口获取
+
+#### Vite 配置规范
+
+- 代理配置：前端开发时通过 Vite 代理访问后端 API
+- 配置文件：`vite.config.js`
+- 必须配置路径别名：`@` 指向 `src` 目录
+- 必须配置自动导入插件（`unplugin-vue-components`、`unplugin-auto-import`）
+- 开发服务器端口：默认 `5173`，可在配置中修改
+
+#### 路径别名配置示例
+
+```javascript
+// vite.config.js
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import path from 'path';
+
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, 'src'),
+    },
+  },
+});
+```
+
+### 调试规范
+
+1. 控制台输出
+   - 开发环境可以使用 console.log
+   - 生产环境禁止任何 console 输出
+   - 使用 debug 包进行调试输出
+
+2. 错误处理
+   - **所有函数必须不使用 try-catch**，错误统一在 axios 响应拦截器中处理
+   - API 请求错误通过响应拦截器统一处理，自动显示错误消息
+   - 组件中调用 API 时直接使用 `await` 或 `.then()`，不需要 try-catch 包裹
+   - 后端错误通过统一的错误处理中间件处理
+   - 错误日志必须包含完整的调用栈
+
+### 主题系统规范
+
+#### 自定义主题配置
+
+- **必须支持自定义主题功能**，通过 Element Plus 的主题定制能力实现
+- 主题配置文件位置：`src/styles/theme.scss`
+- 使用 CSS 变量（CSS Variables）实现主题切换
+- 支持主题色、辅助色、字体颜色等配置
+
+#### 全局字体大小配置
+
+- **必须支持全局字体大小自定义**，通过 CSS 变量 `--base-font-size` 实现
+- 默认字体大小：`14px`（根元素 `font-size`）
+- 所有尺寸计算基于 `rem` 单位，通过调整根元素字体大小实现整体缩放
+- 字体大小配置位置：`src/styles/variables.scss`
+- 在 `main.ts` 中动态设置根元素字体大小，支持用户自定义
+
+#### 黑夜模式规范
+
+- **必须支持黑夜模式（Dark Mode）切换**
+- 使用 Pinia store 管理主题状态（`stores/modules/theme.ts`）
+- 通过 `document.documentElement` 的 `class` 或 `data-theme` 属性切换主题
+- 主题变量定义：
+  - 亮色主题：`data-theme="light"` 或 `class="light"`
+  - 暗色主题：`data-theme="dark"` 或 `class="dark"`
+- 所有样式必须同时定义亮色和暗色主题变量
+- 使用 CSS 变量实现主题色值的动态切换
+
+#### 主题配置示例结构
+
+```scss
+// src/styles/variables.scss
+:root {
+  --base-font-size: 14px;      // 基础字体大小
+  --primary-color: #409eff;     // 主题色
+  --bg-color: #ffffff;          // 背景色
+  --text-color: #303133;        // 文字颜色
+}
+
+[data-theme="dark"] {
+  --bg-color: #1d1e1f;
+  --text-color: #e5eaf3;
+}
+```
+
+### Pinia 状态管理规范
+
+- 使用 Pinia 进行状态管理，不使用 Vuex
+- Store 文件使用 JavaScript 编写
+- Store 文件命名：使用 kebab-case，如 `user-store.js`、`theme-store.js`
+- 每个功能模块独立 Store 文件，存放在 `stores/modules/` 目录
+- Store 定义使用 `defineStore`，必须指定唯一 ID
+- 推荐使用组合式 API 风格（Setup Store）
+
+#### Pinia Store 示例
+
+```javascript
+// stores/modules/theme-store.js
+import { defineStore } from 'pinia';
+
+export const useThemeStore = defineStore('theme-store', () => {
+  const isDark = ref(false);
+  
+  const toggleTheme = () => {
+    isDark.value = !isDark.value;
+  };
+  
+  return { isDark, toggleTheme };
+});
+```
+
+### Element Plus 组件使用规范
+
+- **必须按需引入**，使用 `unplugin-vue-components` 和 `unplugin-auto-import` 实现自动导入
+- 禁止全量引入 Element Plus，减少打包体积
+- 组件使用前需查阅 Element Plus 官方文档，使用最新 API
+- 自定义主题通过覆盖 CSS 变量实现，不直接修改组件源码
+
+### Vue-Echarts 使用规范
+
+- 使用 `vue-echarts` 组件进行图表展示
+- 图表组件必须单独封装，存放在 `components/charts/` 目录
+- 每个图表组件以文件夹形式组织，包含 `index.vue` 和 `index.scss`
+- 图表配置项使用 `computed` 或 `ref` 定义，便于响应式更新
+- 大型图表数据必须使用 `shallowRef` 优化性能
+- 图表容器必须指定明确的宽高，避免布局抖动
+
+#### ECharts 组件示例
+
+```vue
+<template>
+  <div class="chart-container">
+    <v-chart :option="chartOption" :autoresize="true" />
+  </div>
+</template>
+
+<script setup>
+import { use } from 'echarts/core';
+import { CanvasRenderer } from 'echarts/renderers';
+import { LineChart } from 'echarts/charts';
+import VChart from 'vue-echarts';
+
+use([CanvasRenderer, LineChart]);
+
+const chartOption = ref({
+  // 图表配置
+});
+</script>
+
+<style lang="scss" scoped>
+@import './index.scss';
+</style>
+```
+
+### 性能优化规范
+
+#### 前端优化
+
+- **路由懒加载**：所有路由必须使用动态导入（`() => import()`）
+- **组件按需加载**：大型组件使用异步组件或 `defineAsyncComponent`
+- **图片懒加载**：使用 `v-lazy` 或 Intersection Observer API
+- **合理使用缓存**：API 数据、组件状态使用 Pinia 持久化
+- **Tree Shaking**：确保构建工具正确配置，移除未使用代码
+- **代码分割**：合理配置 Vite 的代码分割策略
+- **虚拟滚动**：大数据列表使用虚拟滚动组件
+- **防抖节流**：频繁触发的事件必须使用防抖或节流
+
+## 🌐 API 封装规范
+
+### API 封装原则
+
+- **必须使用函数式封装，禁止使用 class**
+- API 文件使用 kebab-case 命名，存放在 `src/api/modules/` 目录
+- 每个功能模块一个独立的 API 文件
+- 所有 API 函数必须统一通过 `src/api/index.js` 导出
+- 使用统一的请求封装方法（`src/api/request.js`）
+
+### API 文件结构
+
+```text
+src/
+  ├── api/
+  │   ├── request.js          # 请求封装基础方法
+  │   ├── modules/            # API 模块目录
+  │   │   ├── user-api.js    # 用户相关 API
+  │   │   ├── auth-api.js    # 认证相关 API
+  │   │   └── ...
+  │   └── index.js            # API 统一导出
+```
+
+### 请求封装基础方法（request.js）
+
+```javascript
+// src/api/request.js
+import axios from 'axios';
+import { ElMessage } from 'element-plus';
+
+// 创建 axios 实例
+const service = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL,
+  timeout: 15000,
+});
+
+// 请求拦截器
+service.interceptors.request.use(
+  (config) => {
+    // 添加 token 等认证信息
+    const token = localStorage.getItem('token');
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+// 响应拦截器 - 统一错误处理
+service.interceptors.response.use(
+  (response) => {
+    const res = response.data;
+    // 根据后端返回的 code 判断请求是否成功
+    if (res.code !== 200) {
+      ElMessage.error(res.msg || '请求失败');
+      return Promise.reject(new Error(res.msg || '请求失败'));
+    }
+    return res;
+  },
+  (error) => {
+    // 统一处理网络错误、超时等错误
+    ElMessage.error(error.message || '网络错误');
+    return Promise.reject(error);
+  }
+);
+
+// 导出请求方法
+export default service;
+```
+
+### API 模块封装示例
+
+```javascript
+// src/api/modules/user-api.js
+import request from '../request.js';
+
+/**
+ * 获取用户列表
+ * @param {Object} params - 查询参数
+ * @returns {Promise} 用户列表数据
+ */
+export const getUserList = (params) => {
+  return request({
+    url: '/api/user/list',
+    method: 'get',
+    params,
+  });
+};
+
+/**
+ * 获取用户详情
+ * @param {Number|String} id - 用户 ID
+ * @returns {Promise} 用户详情数据
+ */
+export const getUserDetail = (id) => {
+  return request({
+    url: `/api/user/${id}`,
+    method: 'get',
+  });
+};
+
+/**
+ * 创建用户
+ * @param {Object} data - 用户数据
+ * @returns {Promise} 创建结果
+ */
+export const createUser = (data) => {
+  return request({
+    url: '/api/user',
+    method: 'post',
+    data,
+  });
+};
+
+/**
+ * 更新用户
+ * @param {Number|String} id - 用户 ID
+ * @param {Object} data - 更新的用户数据
+ * @returns {Promise} 更新结果
+ */
+export const updateUser = (id, data) => {
+  return request({
+    url: `/api/user/${id}`,
+    method: 'put',
+    data,
+  });
+};
+
+/**
+ * 删除用户
+ * @param {Number|String} id - 用户 ID
+ * @returns {Promise} 删除结果
+ */
+export const deleteUser = (id) => {
+  return request({
+    url: `/api/user/${id}`,
+    method: 'delete',
+  });
+};
+```
+
+### API 统一导出（index.js）
+
+```javascript
+// src/api/index.js
+export * from './modules/user-api.js';
+export * from './modules/auth-api.js';
+// 其他模块...
+```
+
+### API 使用示例
+
+```javascript
+// ✅ 正确示例 - 不使用 try-catch
+<script setup>
+import { getUserList, createUser } from '@/api';
+import { ElMessage } from 'element-plus';
+
+// 获取用户列表 - 错误已在拦截器中处理，不需要 try-catch
+const fetchUserList = async () => {
+  const res = await getUserList({ page: 1, size: 10 });
+  // 如果请求失败，拦截器已显示错误消息，代码不会执行到这里
+  console.log(res.data);
+};
+
+// 创建用户 - 错误已在拦截器中处理
+const handleCreate = async (userData) => {
+  await createUser(userData);
+  // 如果请求失败，拦截器已显示错误消息，代码不会执行到这里
+  ElMessage.success('创建成功');
+};
+
+// ❌ 错误示例 - 禁止使用 try-catch
+// const fetchUserList = async () => {
+//   try {
+//     const res = await getUserList({ page: 1, size: 10 });
+//     console.log(res.data);
+//   } catch (error) {
+//     // 错误已在拦截器中统一处理，这里不需要再处理
+//     console.error(error);
+//   }
+// };
+</script>
+```
+
+### API 设计规范
+
+#### 1. 路由结构
+
+```text
+/api/auth/*          # 认证相关接口
+/api/user/*          # 用户相关接口
+/api/system/*        # 系统管理接口
+...
+```
+
+#### 2. 响应格式统一
+
+```javascript
+// ✅ 标准响应格式
+{
+  code: 200,           // 状态码（200 表示成功）
+  msg: "操作成功",      // 消息提示
+  data: {}             // 数据(可选)
+}
+```
+
+#### 3. 错误码规范
+
+- `200` - 请求成功
+- `400` - 请求参数错误
+- `401` - 未授权，需要登录
+- `403` - 无权限访问
+- `404` - 资源不存在
+- `500` - 服务器内部错误
+
+## 📦 路由配置规范
+
+### Vue Router 使用规范
+
+- 使用 Vue Router 4.x（适配 Vue 3）
+- 路由配置文件：`src/router/index.js`
+- **所有路由必须使用懒加载**（动态导入）
+- 路由 meta 信息必须包含：`title`（必填）、`icon`（可选）、`keepAlive`（可选）、`hidden`（可选）、`roles`（可选）
+
+### 路由命名规范
+
+- **路由 name**：使用 PascalCase（首字母大写），如 `Home`、`Dashboard`、`SelfSelectedStocks`
+- **路由 path**：使用 kebab-case（小写字母，连字符连接），如 `/self-selected-stocks`、`/stock-selection`
+- 路由 name 应该与组件文件夹名对应（转换为 PascalCase）
+
+### 路由配置结构
+
+#### 1. 布局路由（Layout Route）
+
+布局路由用于包裹多个子路由，使用 `@/layouts/default/index.vue` 作为组件：
+
+```javascript
+{
+  path: '/',
+  component: () => import('@/layouts/default/index.vue'),
+  redirect: '/', // 重定向到默认子路由
+  meta: {
+    title: '首页',
+    icon: 'House'
+  },
+  children: [
+    // 子路由配置
+  ]
+}
+```
+
+#### 2. 页面路由（Page Route）
+
+页面路由指向具体的页面组件，使用 `@/views/` 下的组件：
+
+```javascript
+{
+  path: '/dashboard',
+  name: 'Dashboard',
+  component: () => import('@/views/dashboard/index.vue'),
+  meta: {
+    title: '看板',
+    icon: 'Monitor',
+    keepAlive: true // 需要缓存
+  }
+}
+```
+
+#### 3. 嵌套路由（Nested Route）
+
+支持多级嵌套路由，子路由的 path 可以是相对路径：
+
+```javascript
+{
+  path: '/stock-selection',
+  name: 'StockSelection',
+  redirect: '/stock-selection/tail-selection', // 重定向到默认子路由
+  meta: {
+    title: '选股',
+    icon: 'Grid'
+  },
+  children: [
+    {
+      path: 'tail-selection', // 相对路径，完整路径为 /stock-selection/tail-selection
+      name: 'TailSelection',
+      component: () => import('@/views/home/stock-selection/tail-selection/index.vue'),
+      meta: {
+        title: '尾盘选股',
+        keepAlive: false // 不需要缓存
+      }
+    }
+  ]
+}
+```
+
+### Meta 信息配置
+
+路由 meta 对象包含以下字段：
+
+- **title**（必填）：路由标题，用于菜单显示和页面标题
+- **icon**（可选）：图标名称，使用 Element Plus 图标组件名
+- **keepAlive**（可选）：是否缓存页面，`true` 表示需要缓存，`false` 表示不需要缓存
+- **hidden**（可选）：是否在菜单中隐藏，`true` 表示隐藏
+- **roles**（可选）：访问权限角色数组
+
+### 路由配置示例
+
+#### 完整路由配置示例
+
+```javascript
+// src/router/index.js
+import { createRouter, createWebHistory } from 'vue-router'
+
+// 路由配置
+export const routes = [
+  {
+    path: '/',
+    component: () => import('@/layouts/default/index.vue'),
+    redirect: '/',
+    meta: {
+      title: '首页',
+      icon: 'House'
+    },
+    children: [
+      {
+        path: '/',
+        name: 'Home',
+        component: () => import('@/views/home/index.vue'),
+        meta: {
+          title: '首页',
+          icon: 'House',
+          keepAlive: true // 需要缓存
+        }
+      },
+      {
+        path: '/dashboard',
+        name: 'Dashboard',
+        component: () => import('@/views/dashboard/index.vue'),
+        meta: {
+          title: '看板',
+          icon: 'Monitor',
+          keepAlive: true // 需要缓存
+        }
+      },
+      {
+        path: '/self-selected-stocks',
+        name: 'SelfSelectedStocks',
+        component: () => import('@/views/home/self-selected-stocks/index.vue'),
+        meta: {
+          title: '自选股',
+          icon: 'Plus',
+          keepAlive: false // 不需要缓存
+        }
+      }
+    ]
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes
+})
+
+router.beforeEach((to, from, next) => {
+  next()
+})
+
+export default router
+```
+
+### 路由添加规范
+
+#### 添加新路由的步骤
+
+1. **确定路由类型**：
+   - 如果是新的一级菜单，需要创建布局路由和子路由
+   - 如果是现有菜单下的页面，直接添加子路由
+
+2. **创建页面组件**：
+   - 在 `src/views/` 目录下创建对应的页面文件夹（kebab-case）
+   - 文件夹内包含 `index.vue` 和 `index.scss`
+
+3. **配置路由**：
+   - 在 `src/router/index.js` 的 `routes` 数组中添加路由配置
+   - 路由 path 使用 kebab-case
+   - 路由 name 使用 PascalCase
+   - 必须使用懒加载：`() => import('@/views/...')`
+   - 配置完整的 meta 信息
+
+4. **配置 keepAlive**：
+   - 需要保持状态的页面（如列表页、表单页）设置 `keepAlive: true`
+   - 不需要缓存的页面（如详情页）设置 `keepAlive: false`
+
+#### 路由配置检查清单
+
+- [ ] 路由 path 使用 kebab-case（小写字母，连字符连接）
+- [ ] 路由 name 使用 PascalCase（首字母大写）
+- [ ] 所有路由使用懒加载（动态导入）
+- [ ] meta 信息包含 title（必填）
+- [ ] 根据页面需求配置 keepAlive
+- [ ] 嵌套路由的 path 使用相对路径
+- [ ] 布局路由配置 redirect 指向默认子路由
+
+## 🎨 样式编写规范
+
+### SCSS 使用规范
+
+- 使用 SCSS 作为 CSS 预处理器
+- 必须使用 `scoped` 属性，避免样式污染
+- 样式文件统一使用 `index.scss` 命名
+- 全局样式变量定义在 `src/styles/variables.scss`
+- 全局混入定义在 `src/styles/mixins.scss`
+- 使用 CSS 变量实现主题切换和动态样式
+
+### CSS Class 命名规范
+
+- **所有 CSS class 名称必须使用 kebab-case（小写字母，用 `-` 连接）**
+- 支持 BEM 命名法（Block Element Modifier）
+- 禁止使用 camelCase、PascalCase、snake_case
+
+#### 命名示例
+
+```scss
+// ✅ 正确示例
+.user-table {
+  // Block 主类名
+  
+  &__header {
+    // Element（使用双下划线表示元素）
+  }
+  
+  &__body {
+    // Element
+  }
+  
+  &--loading {
+    // Modifier（使用双横线表示修饰符）
+  }
+  
+  &__row--active {
+    // Element + Modifier
+  }
+}
+
+.page-container {
+  // 普通类名
+}
+
+.data-list-item {
+  // 多个单词用 - 连接
+}
+
+// ❌ 错误示例
+.userTable { }        // 错误：使用 camelCase
+.UserTable { }        // 错误：使用 PascalCase
+.user_table { }       // 错误：使用 snake_case
+```
+
+### 样式组织规范
+
+```scss
+// 组件样式示例 - 使用 BEM 命名法
+.user-table {
+  // Block 主容器样式
+  padding: 1rem;
+  
+  // Element 元素样式
+  &__header {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    
+    &-title {
+      // 嵌套的 Element
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  }
+  
+  &__body {
+    margin-top: 1rem;
+  }
+  
+  &__row {
+    padding: 0.5rem;
+    
+    // Modifier 修饰符
+    &--active {
+      background-color: var(--primary-color);
+    }
+    
+    &--disabled {
+      opacity: 0.5;
+    }
+  }
+  
+  // Modifier 状态修饰符
+  &--loading {
+    pointer-events: none;
+  }
+}
+```
+
+#### 在模板中使用 class
+
+```vue
+<template>
+  <div class="user-table user-table--loading">
+    <div class="user-table__header">
+      <h2 class="user-table__header-title">用户列表</h2>
+    </div>
+    <div class="user-table__body">
+      <div class="user-table__row user-table__row--active">用户1</div>
+      <div class="user-table__row">用户2</div>
+    </div>
+  </div>
+</template>
+```
+
+## 📝 组合式函数（Composables）规范
+
+### Composables 使用规范
+
+- 组合式函数存放在 `src/composables/` 目录
+- 文件命名使用 kebab-case，以 `use` 开头，如 `use-theme.js`、`use-request.js`
+- 函数命名使用 camelCase，以 `use` 开头
+- 可复用的业务逻辑应封装为组合式函数
+
+#### Composables 示例
+
+```javascript
+// composables/use-theme.js
+export const useTheme = () => {
+  const themeStore = useThemeStore();
+  
+  const toggleTheme = () => {
+    themeStore.toggleTheme();
+  };
+  
+  return {
+    isDark: computed(() => themeStore.isDark),
+    toggleTheme,
+  };
+};
+```
+
+## ✅ 最佳实践总结
+
+### 组件开发流程
+
+1. **创建组件文件夹**：在 `components/` 或 `views/` 目录下创建 kebab-case 命名的文件夹
+2. **创建必要文件**：
+   - `index.vue` - 组件主文件（必须）
+   - `index.scss` - 样式文件（必须）
+3. **编写组件代码**：
+   - 使用 `<script setup>` 语法糖
+   - 在 `<style>` 中通过 `@import './index.scss'` 引入样式
+4. **主题适配**：确保组件样式支持亮色/暗色主题切换
+
+### 主题系统实现要点
+
+1. **字体大小控制**：
+   - 在根元素设置 `font-size` 为 CSS 变量 `--base-font-size`
+   - 所有尺寸使用 `rem` 单位，实现整体缩放
+   - 提供用户界面调整字体大小功能
+
+2. **黑夜模式实现**：
+   - 使用 Pinia store 管理主题状态
+   - 通过 `document.documentElement.setAttribute('data-theme', 'dark/light')` 切换
+   - 所有 CSS 变量同时定义亮色和暗色版本
+
+3. **Element Plus 主题定制**：
+   - 通过 CSS 变量覆盖 Element Plus 默认主题色
+   - 配置文件：`src/styles/theme.scss`
+   - 确保主题切换时 Element Plus 组件样式同步更新
+
+### 开发注意事项
+
+- ✅ 所有组件必须使用文件夹形式组织
+- ✅ 所有组件必须使用 `<script setup>` 语法糖
+- ✅ 样式文件必须命名为 `index.scss` 并通过 `@import` 引入
+- ✅ 必须支持自定义主题和黑夜模式
+- ✅ 必须支持全局字体大小调整
+- ✅ 所有路由必须使用懒加载
+- ✅ Element Plus 必须按需引入
+- ✅ CSS class 命名必须使用 kebab-case（- 链接）
+- ✅ 所有函数不使用 try-catch，错误统一在拦截器中处理
+- ❌ 禁止使用 Options API
+- ❌ 禁止全量引入 Element Plus
+- ❌ 禁止在组件中直接写 `<style>` 内容，必须使用 `@import`
+- ❌ 禁止使用 camelCase、PascalCase、snake_case 命名 CSS class
+- ❌ 禁止在函数中使用 try-catch，错误已由 axios 拦截器统一处理
+
+### 代码提交前检查清单
+
+- [ ] 代码通过 Prettier 格式化
+- [ ] 组件使用 `<script setup>` 语法糖
+- [ ] 样式文件使用 `@import './index.scss'` 引入
+- [ ] API 函数使用函数式封装，不使用 class
+- [ ] 文件命名使用 kebab-case（- 链接）
+- [ ] CSS class 命名使用 kebab-case（- 链接）
+- [ ] 组件支持主题切换（亮色/暗色）
+- [ ] 所有尺寸使用 `rem` 单位，适配字体大小调整
+- [ ] 路由使用懒加载
+- [ ] API 统一通过 `@/api` 导入使用
+- [ ] 所有函数不使用 try-catch，错误由拦截器统一处理
+- [ ] 无 console.log 等调试代码（生产环境）
+- [ ] 文件末尾有空行

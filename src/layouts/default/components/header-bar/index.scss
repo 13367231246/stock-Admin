@@ -1,0 +1,866 @@
+.header-bar {
+  height: var(--header-height);
+  background-color: var(--header-bg-color);
+  border-bottom: 1px solid var(--border-color-lighter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-md);
+  transition: all 0.3s;
+
+  // top 布局：菜单栏在头部，使用菜单栏背景色
+  &.layout-top {
+    background-color: var(--sidebar-bg-color, #001529) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-left: 48px;
+    padding-right: 48px;
+
+    .header-left {
+      flex: 1;
+    }
+
+    // top 布局下，右侧图标和文字使用浅色
+    .header-right {
+      .theme-icon,
+      .font-size-icon,
+      .skin-icon,
+      .refresh-icon {
+        color: rgba(255, 255, 255, 0.85) !important;
+      }
+
+      .user-avatar {
+        .username {
+          color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        :deep(.el-icon) {
+          color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.08) !important;
+        }
+      }
+
+      // 所有 SvgIcon 组件
+      :deep(.svg-icon) {
+        color: rgba(255, 255, 255, 0.85) !important;
+
+        svg {
+          color: rgba(255, 255, 255, 0.85) !important;
+          fill: rgba(255, 255, 255, 0.85) !important;
+
+          * {
+            fill: rgba(255, 255, 255, 0.85) !important;
+            stroke: rgba(255, 255, 255, 0.85) !important;
+          }
+        }
+      }
+
+      // 所有 SVG 图标（直接子元素）
+      :deep(svg) {
+        color: rgba(255, 255, 255, 0.85) !important;
+        fill: rgba(255, 255, 255, 0.85) !important;
+
+        * {
+          fill: rgba(255, 255, 255, 0.85) !important;
+          stroke: rgba(255, 255, 255, 0.85) !important;
+        }
+      }
+
+      // 所有 Element Plus 图标
+      :deep(.el-icon) {
+        color: rgba(255, 255, 255, 0.85) !important;
+      }
+    }
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  flex: 1;
+}
+
+// top 布局：顶部菜单栏
+.top-menu-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+
+  .top-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--spacing-md);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vue-logo {
+      width: 32px;
+      height: 32px;
+
+      path {
+        fill: #8b5cf6;
+      }
+    }
+  }
+
+  :deep(.el-menu) {
+    border-bottom: none;
+    background-color: transparent;
+    flex: 1;
+  }
+
+  :deep(.el-menu-item),
+  :deep(.el-sub-menu__title) {
+    height: var(--header-height);
+    line-height: var(--header-height);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9375rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+
+    &:hover {
+      color: #fff;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  :deep(.el-menu-item.is-active) {
+    color: #fff;
+    background-color: var(--primary-color, #409eff);
+    border-bottom: none;
+  }
+
+  :deep(.el-sub-menu.is-active .el-sub-menu__title) {
+    color: #fff;
+  }
+
+  // top 布局下拉菜单背景色
+  :deep(.el-menu--horizontal .el-menu--popup) {
+    background-color: var(--sidebar-bg-color, #001529) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    .el-menu-item {
+      color: rgba(255, 255, 255, 0.85);
+      background-color: transparent;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+
+      &.is-active {
+        background-color: var(--primary-color, #409eff);
+        color: #fff;
+      }
+    }
+  }
+}
+
+.breadcrumb-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+
+  .fold-icon {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    color: var(--text-color-primary);
+    // 确保图标大小固定，不受字体大小影响
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0;
+
+    &:hover {
+      color: var(--primary-color);
+    }
+
+    &--collapsed {
+      transform: rotate(180deg);
+    }
+
+    // 确保 SVG 内部尺寸固定
+    :deep(svg) {
+      width: 16px !important;
+      height: 16px !important;
+    }
+  }
+}
+// el-sub-menu 的箭头图标样式
+:deep(.el-sub-menu__title) {
+  // 确保文字部分（最后一个 span）有右边距，但排除箭头图标
+  > span:last-of-type:not(.el-sub-menu__icon-arrow) {
+    margin-right: 25px !important;
+  }
+
+  // 箭头图标样式 - 确保它在最后且有间距
+  .el-sub-menu__icon-arrow,
+  i.el-sub-menu__icon-arrow {
+    margin-left: 8px !important;
+    flex-shrink: 0 !important;
+    order: 999 !important; // 确保箭头在最后
+    width: auto !important;
+    height: auto !important;
+  }
+}
+
+.breadcrumb-badge {
+  :deep(.el-badge__content) {
+    border-color: var(--bg-color);
+  }
+}
+
+.breadcrumb-icon {
+  font-size: 20px;
+  color: var(--text-color-primary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--primary-color);
+  }
+}
+
+.breadcrumb-nav {
+  :deep(.el-breadcrumb__item) {
+    .el-breadcrumb__inner {
+      color: var(--text-color-regular);
+      font-size: 14px;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--primary-color);
+      }
+    }
+
+    &:last-child .el-breadcrumb__inner {
+      color: var(--text-color-primary);
+      font-weight: 500;
+      cursor: default;
+
+      &:hover {
+        color: var(--text-color-primary);
+      }
+    }
+  }
+
+  :deep(.el-breadcrumb__separator) {
+    color: var(--text-color-secondary);
+    margin: 0 8px;
+  }
+
+  // 小屏幕时隐藏面包屑导航
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.breadcrumb-current {
+  color: var(--text-color-primary);
+  font-weight: 500;
+}
+
+.quick-actions-popover {
+  padding: 8px 0;
+  background-color: var(--bg-color);
+  color: var(--text-color-primary);
+}
+
+// 确保 Popover 背景色适配主题 - 使用全局样式
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--bg-color-page);
+    border-color: var(--border-color-lighter);
+  }
+}
+
+.action-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.action-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.action-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color-primary);
+  line-height: 1.2;
+}
+
+.action-desc {
+  font-size: 12px;
+  color: var(--text-color-secondary);
+  line-height: 1.2;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+// 主题切换按钮涟漪动画
+.theme-toggle-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 4px;
+  overflow: visible;
+
+  .theme-icon {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+    color: var(--text-color-primary);
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  .ripple {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--primary-color) 0%, rgba(64, 158, 255, 0.3) 40%, transparent 70%);
+    opacity: 0.8;
+    animation: ripple-expand 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    pointer-events: none;
+    box-shadow: 0 0 0 0 var(--primary-color);
+  }
+}
+
+@keyframes ripple-expand {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.8;
+    box-shadow: 0 0 0 0 var(--primary-color);
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    width: 100px;
+    height: 100px;
+    opacity: 0;
+    box-shadow: 0 0 20px 10px transparent;
+  }
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 140px;
+  height: 32px;
+  border: none;
+  border-radius: 24px;
+  padding: 4px 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(var(--primary-color-rgb, 64, 158, 255), 0.35);
+  }
+
+  &:active {
+    box-shadow: 0 6px 16px rgba(var(--primary-color-rgb, 64, 158, 255), 0.4);
+    transform: scale(0.98);
+  }
+
+  .search-icon {
+    color: #ffffff;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .search-text {
+    color: #ffffff;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.notification-badge {
+  :deep(.el-badge__content) {
+    border-color: var(--bg-color);
+  }
+}
+
+.user-avatar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background-color: var(--bg-color-page);
+  }
+
+  .username {
+    font-size: 0.875rem;
+    color: var(--text-color-primary);
+  }
+}
+
+// 搜索股票弹窗样式
+:deep(.ai-search-dialog) {
+  // 覆盖 Element Plus Dialog 的所有背景色
+  .el-dialog {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--bg-color) !important;
+    background: var(--bg-color) !important;
+    color: var(--text-color-primary) !important;
+    // 同时使用 Element Plus 变量
+    --el-bg-color: var(--bg-color);
+  }
+
+  .el-dialog__header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color-lighter);
+    background-color: var(--bg-color) !important;
+    background: var(--bg-color) !important;
+    color: var(--text-color-primary) !important;
+    --el-bg-color: var(--bg-color);
+  }
+
+  // 隐藏默认的关闭按钮
+  .el-dialog__headerbtn {
+    display: none;
+  }
+
+  .el-dialog__body {
+    padding: 24px 20px;
+    background-color: var(--bg-color) !important;
+    background: var(--bg-color) !important;
+    color: var(--text-color-primary) !important;
+    --el-bg-color: var(--bg-color);
+  }
+
+  .el-dialog__footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-color-lighter);
+    background-color: var(--bg-color) !important;
+    background: var(--bg-color) !important;
+    --el-bg-color: var(--bg-color);
+  }
+
+  // 确保弹窗包装器背景色
+  .el-dialog__wrapper {
+    background-color: transparent;
+  }
+
+  // 覆盖可能的遮罩层样式
+  .el-overlay {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+  }
+
+  // 确保所有子元素都使用正确的背景色
+  * {
+    --el-bg-color: var(--bg-color);
+  }
+
+  // 覆盖可能的弹窗内容区域
+  .el-dialog__body > * {
+    background-color: transparent !important;
+  }
+
+  // 确保按钮在弹窗中正确显示
+  .el-button {
+    --el-bg-color: var(--bg-color);
+  }
+
+  // 确保输入框在弹窗中正确显示
+  .el-input__wrapper {
+    --el-bg-color: var(--bg-color-page);
+  }
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--text-color-primary) !important;
+
+  // 确保标题文字颜色
+  span {
+    color: var(--text-color-primary) !important;
+  }
+
+  .dialog-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .header-icon {
+      font-size: 18px;
+      color: var(--text-color-regular);
+      cursor: pointer;
+      transition: color 0.3s;
+
+      &:hover {
+        color: var(--text-color-primary);
+      }
+    }
+  }
+}
+
+.search-dialog-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.search-input-wrapper {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: transparent;
+
+  // 确保输入框背景色和文字颜色
+  :deep(.el-input__wrapper) {
+    background-color: var(--bg-color-page) !important;
+    background: var(--bg-color-page) !important;
+    --el-bg-color: var(--bg-color-page) !important;
+  }
+
+  :deep(.el-input__inner) {
+    color: var(--text-color-primary) !important;
+    background-color: transparent !important;
+
+    &::placeholder {
+      color: var(--text-color-placeholder) !important;
+    }
+  }
+
+  :deep(.el-input__prefix) {
+    .el-icon {
+      color: var(--text-color-regular) !important;
+    }
+  }
+}
+.el-dropdown .user-avatar:focus-visible {
+  outline: none;
+  border: none;
+}
+.dialog-search-input {
+  width: 100%;
+
+  :deep(.el-input__wrapper) {
+    // background: linear-gradient(180deg, rgba(99, 179, 237, 0.9) 0%, rgba(64, 158, 255, 0.95) 100%);
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 4px 12px rgba(var(--primary-color-rgb, 64, 158, 255), 0.25);
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 6px 16px rgba(var(--primary-color-rgb, 64, 158, 255), 0.35);
+    }
+
+    &.is-focus {
+      box-shadow: 0 6px 16px rgba(var(--primary-color-rgb, 64, 158, 255), 0.4);
+    }
+  }
+
+  :deep(.el-input__inner) {
+    font-size: 16px;
+  }
+
+  :deep(.el-input__prefix) {
+    .el-input__prefix-inner {
+      .el-icon {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+.keyboard-shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: var(--bg-color);
+  color: var(--text-color-primary);
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-color-secondary);
+
+  .shortcut-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    padding: 2px 8px;
+    background-color: var(--bg-color-page);
+    border: 1px solid var(--border-color-lighter);
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 12px;
+    color: var(--text-color-primary);
+  }
+
+  .shortcut-desc {
+    color: var(--text-color-regular);
+  }
+}
+
+// 确保弹窗遮罩层在黑夜模式下也正确
+:deep(.ai-search-dialog) {
+  .el-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  // 确保弹窗的所有部分都使用主题背景色
+  .el-dialog__wrapper {
+    background-color: transparent;
+  }
+
+  // 确保弹窗内容区域背景色
+  .el-dialog__body {
+    background-color: var(--bg-color) !important;
+  }
+
+  // 确保弹窗头部背景色
+  .el-dialog__header {
+    background-color: var(--bg-color) !important;
+  }
+
+  // 确保弹窗底部背景色
+  .el-dialog__footer {
+    background-color: var(--bg-color) !important;
+  }
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+// 刷新图标样式
+.refresh-icon {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    animation: rotate-once 0.3s ease-in-out;
+  }
+
+  &:active {
+    animation: rotate-once 0.3s ease-in-out;
+  }
+}
+
+@keyframes rotate-once {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// 皮肤图标抖动动画
+.skin-icon {
+  cursor: pointer;
+  transition: transform 0.1s ease;
+
+  &:hover {
+    animation: shake 0.2s ease-in-out;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(1px);
+  }
+}
+
+// 字体大小 popover 样式
+:deep(.font-size-popover) {
+  padding: 8px 0 !important;
+  background-color: var(--bg-color) !important;
+  background: var(--bg-color) !important;
+  border-color: var(--border-color-lighter) !important;
+  color: var(--text-color-primary) !important;
+
+  // 确保箭头背景色
+  .el-popper__arrow::before {
+    background: var(--bg-color) !important;
+    border: 1px solid var(--border-color-lighter) !important;
+  }
+
+  .el-popper__arrow::after {
+    background: var(--bg-color) !important;
+  }
+}
+
+.font-size-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: transparent;
+}
+
+.font-size-option {
+  padding: 8px;
+  font-size: 14px;
+  color: var(--text-color-regular) !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--bg-color-page) !important;
+    color: var(--text-color-primary) !important;
+  }
+
+  &.active {
+    background-color: rgba(64, 158, 255, 0.1) !important;
+    color: #409eff !important;
+    font-weight: 500;
+  }
+}
+
+// 股票搜索结果样式
+.search-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  color: var(--primary-color);
+  gap: 8px;
+
+  .el-icon {
+    font-size: 24px;
+  }
+}
+
+.search-results {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  max-height: 400px;
+  overflow-y: auto;
+
+  .result-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+
+    &:hover,
+    &.selected {
+      background-color: var(--bg-color-page);
+      border-color: var(--border-color-lighter);
+    }
+
+    .stock-code {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-color-primary);
+      min-width: 100px;
+    }
+
+    .stock-name {
+      flex: 1;
+      font-size: 14px;
+      color: var(--text-color-regular);
+      margin-left: 12px;
+    }
+
+    .arrow-icon {
+      color: var(--text-color-placeholder);
+      font-size: 16px;
+    }
+  }
+}
+
+.empty-result {
+  padding: 20px 0;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}

@@ -1,0 +1,326 @@
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--sidebar-width, 280px); // 主菜单64px + 子菜单宽度
+  transition: margin-left 0.3s;
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+
+  &.sidebar-collapsed {
+    margin-left: 64px; // 只显示主菜单
+  }
+
+  // left 布局：单菜单栏，宽度为 menuWidth
+  &.layout-left {
+    margin-left: var(--sub-menu-width, 266px);
+
+    &.sidebar-collapsed {
+      margin-left: 64px;
+    }
+  }
+
+  // top 布局：菜单栏在头部，不需要侧边栏
+  &.layout-top {
+    margin-left: 0;
+
+    .tabs-container {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+
+    .app-main {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+  }
+
+  // 头部固定模式
+  &.header-fixed {
+    overflow: hidden; // 固定模式下，main-container 不滚动
+    .tabs-container {
+      z-index: 1 !important;
+    }
+    // 固定模式下，头部和标签栏固定
+    .header-bar,
+    .tabs-container {
+      position: fixed;
+      z-index: 1000;
+      width: calc(100% - var(--sidebar-width, 280px));
+      transition: width 0.3s, left 0.3s;
+      background-color: var(--header-bg-color);
+    }
+
+    .header-bar {
+      left: var(--sidebar-width, 280px);
+      top: 0;
+    }
+
+    .tabs-container {
+      left: var(--sidebar-width, 280px);
+      top: var(--header-height);
+    }
+
+    // left 布局：固定头部宽度调整
+    &.layout-left {
+      .header-bar,
+      .tabs-container {
+        width: calc(100% - var(--sub-menu-width, 266px));
+      }
+
+      .header-bar {
+        left: var(--sub-menu-width, 266px);
+      }
+
+      .tabs-container {
+        left: var(--sub-menu-width, 266px);
+      }
+
+      &.sidebar-collapsed {
+        .header-bar,
+        .tabs-container {
+          width: calc(100% - 64px);
+        }
+
+        .header-bar {
+          left: 64px;
+        }
+
+        .tabs-container {
+          left: 64px;
+        }
+      }
+    }
+
+    // top 布局：固定头部宽度调整
+    &.layout-top {
+      .header-bar {
+        width: 100%;
+        background-color: var(--sidebar-bg-color, #001529);
+        left: 0;
+      }
+
+      .tabs-container {
+        width: 100%;
+        left: 0;
+      }
+    }
+
+    // 内容区域需要设置 margin-top 来避免被固定头部遮挡，并且只有内容区域滚动
+    .app-main {
+      margin-top: var(--header-height);
+      height: calc(100vh - var(--header-height));
+      overflow-y: auto;
+    }
+
+    // 当标签显示时，需要额外的高度
+    &:not(.tags-hidden) {
+      .app-main {
+        margin-top: calc(var(--header-height) + 50px);
+        height: calc(100vh - var(--header-height) - 50px);
+      }
+    }
+
+    &.sidebar-collapsed {
+      .header-bar,
+      .tabs-container {
+        width: calc(100% - 64px);
+      }
+
+      .header-bar {
+        left: 64px;
+      }
+
+      .tabs-container {
+        left: 64px;
+      }
+    }
+  }
+
+  // 非固定模式：头部和标签栏随内容滚动
+  &:not(.header-fixed) {
+    overflow-y: auto; // 非固定模式下，整个 main-container 可以滚动
+
+    .header-bar,
+    .tabs-container {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    // 非固定模式下，app-main 不需要单独滚动
+    .app-main {
+      overflow-y: visible;
+    }
+  }
+
+  // 标签隐藏时的样式调整
+  &.tags-hidden {
+    .tabs-container {
+      display: none;
+    }
+  }
+}
+
+.tabs-container {
+  height: 50px;
+  background-color: var(--header-bg-color);
+  border-bottom: 1px solid var(--border-color-lighter);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 0 var(--spacing-md);
+  overflow-x: auto;
+  transition: all 0.3s;
+
+  .draggable-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex: 1;
+  }
+}
+
+.tab-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 0.3rem 0.75rem;
+  // background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s;
+  position: relative;
+  flex-shrink: 0;
+  user-select: none;
+
+  // 拖拽时的样式
+  &.sortable-ghost {
+    opacity: 0.5;
+    background-color: var(--bg-color-page);
+  }
+
+  &.sortable-drag {
+    opacity: 0.8;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1001;
+  }
+
+  // 当拖拽功能开启时，非首页标签显示拖拽光标
+  .draggable-tabs & {
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &:hover {
+    background-color: var(--bg-color-page);
+  }
+
+  &.active {
+    // background-color: var(--primary-color);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+
+  &.fixed {
+    padding-right: 0.5rem;
+  }
+
+  .fixed-icon {
+    font-size: 0.75rem;
+    color: var(--primary-color);
+    margin-left: 2px;
+  }
+
+  .close-icon {
+    font-size: 0.875rem;
+    cursor: pointer;
+    margin-left: 4px;
+
+    &:hover {
+      color: var(--danger-color);
+    }
+  }
+}
+
+.app-main {
+  flex: 1;
+  padding: var(--spacing-md);
+  overflow-y: auto;
+  background-color: var(--bg-color-page);
+  min-height: 0; // 确保 flex 子元素可以正确收缩
+}
+
+// 右键菜单
+.context-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  background: transparent;
+}
+
+.context-menu {
+  position: fixed;
+  z-index: 9999;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color-lighter);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 4px 0;
+  min-width: 160px;
+  user-select: none;
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--text-color-primary);
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: var(--bg-color-page);
+    }
+
+    .el-icon {
+      font-size: 1rem;
+      color: var(--text-color-regular);
+    }
+
+    span {
+      flex: 1;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .main-container {
+    margin-left: 0;
+
+    &.header-fixed {
+      .header-bar,
+      .tabs-container {
+        width: 100%;
+        left: 0;
+      }
+    }
+  }
+}
