@@ -1,18 +1,23 @@
 <template>
-  <el-drawer v-model="visible" :size="360" direction="rtl" :with-header="true" :show-close="false" @close="handleClose">
-    <template #header="{ titleId, titleClass }">
+  <a-drawer v-model:open="visible" :width="360" placement="right" :closable="false" class="theme-config-drawer">
+    <template #title>
       <div class="drawer-header">
-        <span :id="titleId" :class="titleClass" class="drawer-title">主题配置</span>
-        <el-icon class="close-icon" @click="handleClose"><Close /></el-icon>
+        <span class="drawer-title">主题配置</span>
+        <CloseOutlined class="close-icon" @click="handleClose" />
       </div>
     </template>
 
     <div class="theme-config-content">
-      <!-- 布局选择 -->
       <div class="config-section">
         <div class="config-label">布局</div>
         <div class="layout-options">
-          <div v-for="(layoutOption, index) in layoutOptions" :key="index" class="layout-option" :class="{ active: themeStore.layout === layoutOption.value }" @click="handleLayoutChange(layoutOption.value)">
+          <div
+            v-for="layoutOption in layoutOptions"
+            :key="layoutOption.value"
+            class="layout-option"
+            :class="{ active: themeStore.layout === layoutOption.value }"
+            @click="handleLayoutChange(layoutOption.value)"
+          >
             <div class="layout-preview" :class="layoutOption.previewClass">
               <div class="preview-sidebar"></div>
               <div class="preview-content">
@@ -23,128 +28,133 @@
               </div>
             </div>
             <div v-if="themeStore.layout === layoutOption.value" class="check-icon">
-              <el-icon><Check /></el-icon>
+              <CheckOutlined />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 暗黑模式 -->
       <div class="config-section">
         <div class="config-label">暗黑模式</div>
         <div class="config-value">
-          <el-switch v-model="themeStore.isDark" />
+          <a-switch v-model:checked="themeStore.isDark" />
         </div>
       </div>
 
-      <!-- 配色 -->
       <div class="config-section">
         <div class="config-label">配色</div>
         <div class="config-value">
-          <el-color-picker v-model="themeStore.primaryColor" @change="handleColorChange" />
+          <input type="color" class="color-input" :value="themeStore.primaryColor" @input="handleColorInput" />
         </div>
       </div>
 
-      <!-- 快捷配色 -->
       <div class="config-section">
         <div class="config-label">快捷配色</div>
         <div class="quick-color-options">
-          <div v-for="(color, index) in themeStore.quickColors" :key="index" class="color-option" :style="{ backgroundColor: color }" :class="{ active: themeStore.primaryColor === color }" @click="handleColorChange(color)">
-            <el-icon v-if="themeStore.primaryColor === color" class="check-icon"><Check /></el-icon>
+          <div
+            v-for="color in themeStore.quickColors"
+            :key="color"
+            class="color-option"
+            :style="{ backgroundColor: color }"
+            :class="{ active: themeStore.primaryColor === color }"
+            @click="handleColorChange(color)"
+          >
+            <CheckOutlined v-if="themeStore.primaryColor === color" class="check-icon" />
           </div>
         </div>
       </div>
 
-      <!-- 主菜单栏背景色 -->
       <div class="config-section">
         <div class="config-label">主菜单栏背景色</div>
         <div class="sidebar-bg-color-options">
           <div
-            v-for="(option, index) in themeStore.sidebarBgColorOptions"
-            :key="index"
+            v-for="option in themeStore.sidebarBgColorOptions"
+            :key="option.value"
             class="sidebar-bg-color-option"
             :style="{ backgroundColor: option.value }"
             :class="{ active: themeStore.sidebarBgColor === option.value }"
-            @click="handleSidebarBgColorChange(option.value)"
             :title="option.name"
+            @click="handleSidebarBgColorChange(option.value)"
           >
-            <el-icon v-if="themeStore.sidebarBgColor === option.value" class="check-icon"><Check /></el-icon>
+            <CheckOutlined v-if="themeStore.sidebarBgColor === option.value" class="check-icon" />
             <span class="color-name">{{ option.name }}</span>
           </div>
         </div>
       </div>
 
-      <!-- 菜单宽度 -->
       <div class="config-section">
         <div class="config-label">菜单宽度</div>
-        <div class="config-value" style="width: 120px">
-          <el-select v-model="menuWidthInput" @change="handleMenuWidthChange" style="width: 100%">
-            <el-option v-for="width in menuWidthOptions" :key="width.value" :label="width.label" :value="width.value" />
-          </el-select>
+        <div class="config-value config-value--narrow">
+          <a-select v-model:value="menuWidthInput" style="width: 100%" @change="handleMenuWidthChange">
+            <a-select-option v-for="width in menuWidthOptions" :key="width.value" :value="width.value">
+              {{ width.label }}
+            </a-select-option>
+          </a-select>
         </div>
       </div>
 
-      <!-- 字体大小 -->
       <div class="config-section">
         <div class="config-label">字体大小</div>
         <div class="config-value">
-          <el-input-number v-model="fontSizeInput" :min="12" :max="20" :step="0.5" @change="handleFontSizeChange" style="width: 100%" />
+          <a-input-number
+            v-model:value="fontSizeInput"
+            :min="12"
+            :max="20"
+            :step="0.5"
+            style="width: 100%"
+            @change="handleFontSizeChange"
+          />
         </div>
       </div>
 
-      <!-- 标签 -->
       <div class="config-section">
         <div class="config-label">标签</div>
         <div class="config-value">
-          <el-switch v-model="themeStore.showTags" />
+          <a-switch v-model:checked="themeStore.showTags" />
         </div>
       </div>
 
-      <!-- 标签拖拽 -->
       <div class="config-section">
         <div class="config-label">标签拖拽</div>
         <div class="config-value">
-          <el-switch v-model="themeStore.tagDraggable" />
+          <a-switch v-model:checked="themeStore.tagDraggable" />
         </div>
       </div>
 
-      <!-- 页脚 -->
       <div class="config-section">
         <div class="config-label">页脚</div>
         <div class="config-value">
-          <el-switch v-model="themeStore.showFooter" />
+          <a-switch v-model:checked="themeStore.showFooter" />
         </div>
       </div>
 
-      <!-- 头部固定 -->
       <div class="config-section">
         <div class="config-label">头部固定</div>
         <div class="config-value">
-          <el-switch v-model="themeStore.fixedHeader" />
+          <a-switch v-model:checked="themeStore.fixedHeader" />
         </div>
       </div>
 
-      <!-- 页面切换动画 -->
       <div class="config-section">
         <div class="config-label">页面切换动画</div>
-        <div class="config-value" style="width: 200px">
-          <el-select v-model="pageTransitionInput" @change="handlePageTransitionChange" style="width: 100%">
-            <el-option label="无动画" value="" />
-            <el-option label="fade-in-linear" value="fade-in-linear" />
-            <el-option label="fade-in" value="fade-in" />
-            <el-option label="zoom-in-center" value="zoom-in-center" />
-            <el-option label="zoom-in-top" value="zoom-in-top" />
-            <el-option label="zoom-in-bottom" value="zoom-in-bottom" />
-          </el-select>
+        <div class="config-value config-value--wide">
+          <a-select v-model:value="pageTransitionInput" style="width: 100%" @change="handlePageTransitionChange">
+            <a-select-option value="">无动画</a-select-option>
+            <a-select-option value="fade-in-linear">fade-in-linear</a-select-option>
+            <a-select-option value="fade-in">fade-in</a-select-option>
+            <a-select-option value="zoom-in-center">zoom-in-center</a-select-option>
+            <a-select-option value="zoom-in-top">zoom-in-top</a-select-option>
+            <a-select-option value="zoom-in-bottom">zoom-in-bottom</a-select-option>
+          </a-select>
         </div>
       </div>
     </div>
-  </el-drawer>
+  </a-drawer>
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
-import { Close, Check } from '@element-plus/icons-vue'
+import { computed, ref, watch } from 'vue'
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons-vue'
 import { useThemeStore } from '@/stores/modules/theme-store'
 
 const props = defineProps({
@@ -167,7 +177,6 @@ const menuWidthInput = ref(themeStore.menuWidth)
 const fontSizeInput = ref(themeStore.baseFontSize)
 const pageTransitionInput = ref(themeStore.pageTransition)
 
-// 菜单宽度选项
 const menuWidthOptions = [
   { label: '200px', value: 200 },
   { label: '216px', value: 216 },
@@ -177,65 +186,48 @@ const menuWidthOptions = [
   { label: '300px', value: 300 }
 ]
 
-// 布局选项
 const layoutOptions = [
-  {
-    value: 'default',
-    label: '默认',
-    previewClass: 'preview-default'
-  },
-  {
-    value: 'left',
-    label: '左侧',
-    previewClass: 'preview-left'
-  },
-  {
-    value: 'top',
-    label: '顶部',
-    previewClass: 'preview-top'
-  }
+  { value: 'default', label: '默认', previewClass: 'preview-default' },
+  { value: 'left', label: '左侧', previewClass: 'preview-left' },
+  { value: 'top', label: '顶部', previewClass: 'preview-top' }
 ]
 
-// 关闭抽屉
 const handleClose = () => {
   visible.value = false
 }
 
-// 布局切换
 const handleLayoutChange = (layout) => {
   themeStore.setLayout(layout)
 }
 
-// 颜色切换
 const handleColorChange = (color) => {
   themeStore.setPrimaryColor(color)
 }
 
-// 主菜单栏背景色切换
+const handleColorInput = (event) => {
+  themeStore.setPrimaryColor(event.target.value)
+}
+
 const handleSidebarBgColorChange = (color) => {
   themeStore.setSidebarBgColor(color)
 }
 
-// 菜单宽度变化
 const handleMenuWidthChange = () => {
   if (menuWidthInput.value && menuWidthInput.value > 0) {
     themeStore.setMenuWidth(menuWidthInput.value)
   }
 }
 
-// 字体大小变化
 const handleFontSizeChange = () => {
   if (fontSizeInput.value && fontSizeInput.value >= 12 && fontSizeInput.value <= 20) {
     themeStore.setFontSize(fontSizeInput.value)
   }
 }
 
-// 页面切换动画变化
 const handlePageTransitionChange = () => {
   themeStore.setPageTransition(pageTransitionInput.value)
 }
 
-// 监听 store 变化，同步到本地变量
 watch(
   () => themeStore.menuWidth,
   (val) => {
@@ -260,4 +252,22 @@ watch(
 
 <style lang="scss" scoped>
 @import './index.scss';
+
+.color-input {
+  width: 48px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border-color-lighter);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.config-value--narrow {
+  width: 120px;
+}
+
+.config-value--wide {
+  width: 200px;
+}
 </style>

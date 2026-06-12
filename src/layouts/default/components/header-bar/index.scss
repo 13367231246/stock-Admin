@@ -33,7 +33,7 @@
           color: rgba(255, 255, 255, 0.85) !important;
         }
 
-        :deep(.el-icon) {
+        :deep(.anticon) {
           color: rgba(255, 255, 255, 0.85) !important;
         }
 
@@ -68,8 +68,7 @@
         }
       }
 
-      // 所有 Element Plus 图标
-      :deep(.el-icon) {
+      :deep(.anticon) {
         color: rgba(255, 255, 255, 0.85) !important;
       }
     }
@@ -113,14 +112,14 @@
     }
   }
 
-  :deep(.el-menu) {
+  :deep(.ant-menu) {
     border-bottom: none;
     background-color: transparent;
     flex: 1;
   }
 
-  :deep(.el-menu-item),
-  :deep(.el-sub-menu__title) {
+  :deep(.ant-menu-item),
+  :deep(.ant-menu-submenu-title) {
     height: var(--header-height);
     line-height: var(--header-height);
     color: rgba(255, 255, 255, 0.85);
@@ -136,22 +135,22 @@
     }
   }
 
-  :deep(.el-menu-item.is-active) {
+  :deep(.ant-menu-item-selected) {
     color: #fff;
     background-color: var(--primary-color, #409eff);
     border-bottom: none;
   }
 
-  :deep(.el-sub-menu.is-active .el-sub-menu__title) {
+  :deep(.ant-menu-submenu-selected .ant-menu-submenu-title) {
     color: #fff;
   }
 
   // top 布局下拉菜单背景色
-  :deep(.el-menu--horizontal .el-menu--popup) {
+  :deep(.ant-menu-submenu-popup) {
     background-color: var(--sidebar-bg-color, #001529) !important;
     border: 1px solid rgba(255, 255, 255, 0.1);
 
-    .el-menu-item {
+    .ant-menu-item {
       color: rgba(255, 255, 255, 0.85);
       background-color: transparent;
 
@@ -160,7 +159,7 @@
         color: #fff;
       }
 
-      &.is-active {
+      &.ant-menu-item-selected {
         background-color: var(--primary-color, #409eff);
         color: #fff;
       }

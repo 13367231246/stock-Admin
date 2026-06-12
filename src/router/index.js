@@ -1,27 +1,28 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { isLoggedIn } from '@/utils/auth.js'
 
 /**
  * 公共路由 - 不需要登录即可访问
  */
 export const publicRoutes = [
-  // 登录页
   {
     path: '/login',
     name: 'Login',
     component: () => import('@/views/login/index.vue'),
     meta: {
       title: '登录',
-      hidden: true
+      hidden: true,
+      public: true
     }
   },
-  // 注册页
   {
     path: '/register',
     name: 'Register',
     component: () => import('@/views/register/index.vue'),
     meta: {
       title: '注册',
-      hidden: true
+      hidden: true,
+      public: true
     }
   }
 ]
@@ -89,7 +90,31 @@ export const notFoundRoute = {
 
 const router = createRouter({
   history: createWebHistory(),
-  routes: [...baseRoutes, notFoundRoute]
+  routes: [...publicRoutes, ...baseRoutes, notFoundRoute]
+})
+
+const appTitle = import.meta.env.VITE_APP_TITLE || '智能选股系统'
+
+router.beforeEach((to, _from, next) => {
+  const pageTitle = to.meta?.title ? `${to.meta.title} - ${appTitle}` : appTitle
+  document.title = pageTitle
+
+  const isPublicRoute = to.meta?.public || publicRoutes.some((route) => route.path === to.path)
+
+  if (!isLoggedIn() && !isPublicRoute) {
+    next({
+      path: '/login',
+      query: to.fullPath && to.fullPath !== '/' ? { redirect: to.fullPath } : undefined
+    })
+    return
+  }
+
+  if (isLoggedIn() && to.path === '/login') {
+    next({ path: '/dashboard' })
+    return
+  }
+
+  next()
 })
 
 export default router

@@ -3,7 +3,7 @@
  * @author: Stock System
  */
 
-import request from '../request.js'
+import request from '@/config/request.js'
 
 /**
  * 搜索股票

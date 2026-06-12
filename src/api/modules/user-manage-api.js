@@ -1,77 +1,37 @@
-import request from '../request.js';
+import request from '@/config/request.js'
 
 /**
- * 获取用户列表
- * @param {Object} params - 查询参数
- * @returns {Promise} 用户列表数据
+ * 分页查询 App 用户列表
+ * @param {Object} params - { keyword?, status?, pageNo?, pageSize? }
  */
 export const getUserList = (params) => {
   return request({
-    url: '/user/list',
+    url: '/admin/users',
     method: 'get',
     params
-  });
-};
+  })
+}
 
 /**
- * 获取用户详情
- * @param {Number} id - 用户 ID
- * @returns {Promise} 用户详情
+ * 查询 App 用户详情
+ * @param {Number|String} userId - 用户 ID
  */
-export const getUserDetail = (id) => {
+export const getUserDetail = (userId) => {
   return request({
-    url: `/user/${id}`,
+    url: `/admin/users/${userId}`,
     method: 'get'
-  });
-};
+  })
+}
 
 /**
- * 更新用户信息
- * @param {Number} id - 用户 ID
- * @param {Object} data - 用户数据
- * @returns {Promise} 更新结果
+ * 修改 App 用户账号状态
+ * @param {Number|String} userId - 用户 ID
+ * @param {Object} data - { status } 1 正常，0 禁用
  */
-export const updateUser = (id, data) => {
+export const updateUserStatus = (userId, data) => {
   return request({
-    url: `/user/${id}`,
+    url: `/admin/users/${userId}/status`,
     method: 'put',
     data
-  });
-};
-
-/**
- * 封禁用户
- * @param {Number} id - 用户 ID
- * @returns {Promise} 封禁结果
- */
-export const banUser = (id) => {
-  return request({
-    url: `/user/${id}/ban`,
-    method: 'post'
-  });
-};
-
-/**
- * 解封用户
- * @param {Number} id - 用户 ID
- * @returns {Promise} 解封结果
- */
-export const unbanUser = (id) => {
-  return request({
-    url: `/user/${id}/unban`,
-    method: 'post'
-  });
-};
-
-/**
- * 删除用户
- * @param {Number} id - 用户 ID
- * @returns {Promise} 删除结果
- */
-export const deleteUser = (id) => {
-  return request({
-    url: `/user/${id}`,
-    method: 'delete'
-  });
-};
-
+  })
+}

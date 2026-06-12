@@ -1,17 +1,17 @@
 import { createApp } from 'vue'
+import Antd from 'ant-design-vue'
 import App from './App.vue'
 import router from './router'
 import pinia from './stores'
 import { useThemeStore } from './stores/modules/theme-store'
-import 'element-plus/dist/index.css'
-import 'element-plus/theme-chalk/dark/css-vars.css'
+import 'ant-design-vue/dist/reset.css'
 
 const app = createApp(App)
 
 app.use(pinia)
 app.use(router)
+app.use(Antd)
 
-// 初始化主题
 const themeStore = useThemeStore()
 themeStore.initTheme()
 

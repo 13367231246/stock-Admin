@@ -9,9 +9,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 4px;
-  background-color: var(--el-bg-color);
-  box-shadow: var(--el-box-shadow-light);
-  :deep(.el-card__body) {
+  background-color: var(--bg-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  :deep(.ant-card-body) {
     padding: 0;
     display: flex;
     align-items: center;

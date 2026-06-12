@@ -1,7 +1,7 @@
 {
-  "name": "vue3-element-admin",
+  "name": "vue3-antd-admin",
   "version": "1.0.0",
-  "description": "Vue3 Element Plus Admin",
+  "description": "Vue3 Ant Design Vue Admin",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,12 +9,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@element-plus/icons-vue": "^2.3.2",
+    "@ant-design/icons-vue": "^7.0.1",
+    "ant-design-vue": "^4.2.6",
     "axios": "^1.13.2",
     "dayjs": "^1.11.19",
     "echarts": "^5.5.1",
     "echarts-wordcloud": "^2.1.0",
-    "element-plus": "^2.13.0",
     "html2canvas": "^1.4.1",
     "lightweight-charts": "^4.1.3",
     "md-editor-v3": "^6.3.0",
@@ -30,7 +30,6 @@
     "@vitejs/plugin-vue": "^5.2.1",
     "sass": "^1.77.0",
     "unplugin-auto-import": "^0.19.0",
-    "unplugin-vue-components": "^0.27.3",
     "vite": "^7.3.0"
   }
 }

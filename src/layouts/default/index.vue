@@ -14,13 +14,9 @@
         <div v-for="view in homeViews" :key="view.path" class="tab-item"
           :class="{ active: view.path === currentPath, fixed: view.fixed }" @click="handleTabClick(view.path)"
           @contextmenu.prevent="handleContextMenu($event, view.path)">
-          <el-icon>
-            <component :is="getIcon(view.icon)" />
-          </el-icon>
+          <component :is="getIcon(view.icon)" class="tab-icon" />
           <span>{{ view.title }}</span>
-          <el-icon v-if="view.fixed" class="fixed-icon" title="已固定">
-            <Lock />
-          </el-icon>
+          <LockOutlined v-if="view.fixed" class="fixed-icon" title="已固定" />
         </div>
         <!-- 其他标签，可拖拽 -->
         <draggable v-model="draggableViews" :disabled="!themeStore.tagDraggable" :animation="200" item-key="path"
@@ -30,16 +26,10 @@
               active: view.path === currentPath,
               fixed: view.fixed
             }" @click="handleTabClick(view.path)" @contextmenu.prevent="handleContextMenu($event, view.path)">
-              <el-icon>
-                <component :is="getIcon(view.icon)" />
-              </el-icon>
+              <component :is="getIcon(view.icon)" class="tab-icon" />
               <span>{{ view.title }}</span>
-              <el-icon v-if="view.fixed" class="fixed-icon" title="已固定">
-                <Lock />
-              </el-icon>
-              <el-icon v-if="!view.fixed" class="close-icon" @click.stop="closeTab(view.path)">
-                <Close />
-              </el-icon>
+              <LockOutlined v-if="view.fixed" class="fixed-icon" title="已固定" />
+              <CloseOutlined v-if="!view.fixed" class="close-icon" @click.stop="closeTab(view.path)" />
             </div>
           </template>
         </draggable>
@@ -58,39 +48,27 @@
     <div v-if="contextMenuVisible" class="context-menu" :style="{ left: contextMenuX + 'px', top: contextMenuY + 'px' }"
       @click.stop>
       <div class="menu-item" @click="handleRefresh">
-        <el-icon>
-          <Refresh />
-        </el-icon>
+        <ReloadOutlined />
         <span>刷新</span>
       </div>
       <div class="menu-item" @click="handleToggleFixed">
-        <el-icon>
-          <Lock />
-        </el-icon>
+        <LockOutlined />
         <span>{{ currentContextView?.fixed ? '取消固定' : '开启固定' }}</span>
       </div>
       <div class="menu-item" @click="handleCloseOthers">
-        <el-icon>
-          <Close />
-        </el-icon>
+        <CloseOutlined />
         <span>关闭其他</span>
       </div>
       <div class="menu-item" @click="handleCloseLeft">
-        <el-icon>
-          <ArrowLeft />
-        </el-icon>
+        <ArrowLeftOutlined />
         <span>关闭左侧</span>
       </div>
       <div class="menu-item" @click="handleCloseRight">
-        <el-icon>
-          <ArrowRight />
-        </el-icon>
+        <ArrowRightOutlined />
         <span>关闭右侧</span>
       </div>
       <div class="menu-item" @click="handleCloseAll">
-        <el-icon>
-          <Close />
-        </el-icon>
+        <CloseOutlined />
         <span>关闭全部</span>
       </div>
     </div>
@@ -102,20 +80,22 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Close, Grid, Refresh, Lock, ArrowLeft, ArrowRight } from '@element-plus/icons-vue'
-import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+import {
+  AppstoreOutlined,
+  ArrowLeftOutlined,
+  ArrowRightOutlined,
+  CloseOutlined,
+  LockOutlined,
+  ReloadOutlined
+} from '@ant-design/icons-vue'
 import draggable from 'vuedraggable'
 import Sidebar from './components/side-bar/index.vue'
 import HeaderBar from './components/header-bar/index.vue'
 import { useAppStore } from '@/stores/modules/app-store'
 import { useThemeStore } from '@/stores/modules/theme-store'
+import { getAntdIcon } from '@/utils/icons.js'
 
-// 获取图标组件（动态从 ElementPlusIconsVue 中获取）
-const getIcon = (iconName) => {
-  if (!iconName) return Grid
-  // 从 ElementPlusIconsVue 中获取对应的图标组件
-  return ElementPlusIconsVue[iconName] || Grid
-}
+const getIcon = (iconName) => getAntdIcon(iconName) || AppstoreOutlined
 
 const route = useRoute()
 const router = useRouter()

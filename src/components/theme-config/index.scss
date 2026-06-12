@@ -29,30 +29,13 @@
 }
 
 // 确保抽屉内容区域样式正确
-:deep(.el-drawer__body) {
+:deep(.ant-drawer-body) {
   padding: 0;
   overflow-y: auto;
 }
 
-// 隐藏 Element Plus 默认的关闭按钮
-:deep(.el-drawer__header) {
-  .el-drawer__close-btn {
-    display: none !important;
-  }
-  
-  // 也隐藏可能的其他关闭按钮
-  button.el-drawer__close-btn {
-    display: none !important;
-  }
-}
-
-// 全局隐藏 drawer 的默认关闭按钮
-.el-drawer {
-  :deep(.el-drawer__header) {
-    .el-drawer__close-btn {
-      display: none !important;
-    }
-  }
+:deep(.ant-drawer-header) {
+  padding: 0;
 }
 
 .config-section {

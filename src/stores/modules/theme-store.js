@@ -193,18 +193,9 @@ export const useThemeStore = defineStore('theme-store', () => {
   // 应用主色
   const applyPrimaryColor = () => {
     document.documentElement.style.setProperty('--primary-color', primaryColor.value)
-    document.documentElement.style.setProperty('--el-color-primary', primaryColor.value)
-    // 添加 RGB 值用于 rgba() 函数
     document.documentElement.style.setProperty('--primary-color-rgb', hexToRgb(primaryColor.value))
-    // 添加 hover 颜色（比主色亮 10%）
-    const hoverColor = lightenColor(primaryColor.value, 10)
-    document.documentElement.style.setProperty('--primary-color-hover', hoverColor)
-    // 更新 Element Plus 的主题色变量（用于按钮 hover 等效果）
-    document.documentElement.style.setProperty('--el-color-primary-light-3', hoverColor)
-    document.documentElement.style.setProperty('--el-color-primary-light-5', lightenColor(primaryColor.value, 20))
-    document.documentElement.style.setProperty('--el-color-primary-light-8', lightenColor(primaryColor.value, 80))
-    document.documentElement.style.setProperty('--el-color-primary-light-9', lightenColor(primaryColor.value, 90))
-    document.documentElement.style.setProperty('--el-color-primary-dark-2', lightenColor(primaryColor.value, -10))
+    document.documentElement.style.setProperty('--primary-color-hover', lightenColor(primaryColor.value, 10))
+    document.documentElement.style.setProperty('--primary-color-light', lightenColor(primaryColor.value, 20))
   }
 
   // 设置菜单宽度

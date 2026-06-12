@@ -4,7 +4,7 @@
       <div class="error-code">404</div>
       <h2 class="error-title">页面不存在</h2>
       <p class="error-desc">抱歉，您访问的页面不存在或已被删除</p>
-      <el-button type="primary" @click="goHome">返回首页</el-button>
+      <a-button type="primary" @click="goHome">返回首页</a-button>
     </div>
   </div>
 </template>
@@ -36,10 +36,10 @@ const goHome = () => {
 .error-code {
   font-size: 120px;
   font-weight: 700;
-  color: var(--el-color-primary);
+  color: var(--primary-color);
   line-height: 1;
   margin-bottom: 16px;
-  text-shadow: 2px 2px 0 var(--el-color-primary-light-5);
+  text-shadow: 2px 2px 0 var(--primary-color-light, rgba(var(--primary-color-rgb), 0.35));
 }
 
 .error-title {
@@ -54,4 +54,3 @@ const goHome = () => {
   margin-bottom: 24px;
 }
 </style>
-

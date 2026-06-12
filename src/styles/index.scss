@@ -108,108 +108,33 @@ a {
   }
 }
 
-// 搜索股票弹窗全局样式 - 确保黑夜模式背景色正确
-body .ai-search-dialog,
-html .ai-search-dialog,
-[data-theme='dark'] .ai-search-dialog,
-[data-theme='light'] .ai-search-dialog {
-  .el-dialog {
-    background-color: var(--bg-color) !important;
-    background: var(--bg-color) !important;
-    color: var(--text-color-primary) !important;
-    --el-bg-color: var(--bg-color) !important;
-  }
-
-  .el-dialog__header {
-    background-color: var(--bg-color) !important;
-    background: var(--bg-color) !important;
-    color: var(--text-color-primary) !important;
-    --el-bg-color: var(--bg-color) !important;
-  }
-
-  .el-dialog__body {
-    background-color: var(--bg-color) !important;
-    background: var(--bg-color) !important;
-    color: var(--text-color-primary) !important;
-    --el-bg-color: var(--bg-color) !important;
-  }
-
-  .el-dialog__footer {
-    background-color: var(--bg-color) !important;
-    background: var(--bg-color) !important;
-    --el-bg-color: var(--bg-color) !important;
+// Ant Design 弹窗与下拉菜单主题适配
+.ai-search-dialog {
+  .ant-modal-content,
+  .ant-modal-header,
+  .ant-modal-body {
+    background: var(--bg-color);
+    color: var(--text-color-primary);
   }
 }
 
-// top 布局水平菜单下拉菜单背景色
-.top-menu-popup {
-  background-color: var(--sidebar-bg-color, #001529) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+.ant-menu-submenu-popup {
+  .ant-menu {
+    background: var(--sidebar-bg-color, #001529);
+  }
 
-  .el-menu-item {
-    color: rgba(255, 255, 255, 0.85) !important;
-    background-color: transparent !important;
+  .ant-menu-item {
+    color: rgba(255, 255, 255, 0.85);
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.08) !important;
-      color: #fff !important;
-    }
-
-    &.is-active {
-      background-color: var(--primary-color, #409eff) !important;
-      color: #fff !important;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
     }
   }
 
-  // 箭头背景色
-  .el-popper__arrow::before {
-    background: var(--sidebar-bg-color, #001529) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  }
-
-  .el-popper__arrow::after {
-    background: var(--sidebar-bg-color, #001529) !important;
-  }
-}
-
-// 更具体的选择器，确保覆盖 Element Plus 暗色主题
-[data-theme='dark'] {
-  .ai-search-dialog {
-    .el-dialog,
-    .el-dialog__header,
-    .el-dialog__body,
-    .el-dialog__footer {
-      background-color: var(--bg-color) !important;
-      background: var(--bg-color) !important;
-      --el-bg-color: var(--bg-color) !important;
-    }
-
-    // 确保标题文字颜色
-    .dialog-header,
-    .dialog-header span {
-      color: var(--text-color-primary) !important;
-    }
-
-    // 确保输入框样式
-    .search-input-wrapper {
-      .el-input__wrapper {
-        background-color: var(--bg-color-page) !important;
-        background: var(--bg-color-page) !important;
-        --el-bg-color: var(--bg-color-page) !important;
-      }
-
-      .el-input__inner {
-        color: var(--text-color-primary) !important;
-
-        &::placeholder {
-          color: var(--text-color-placeholder) !important;
-        }
-      }
-
-      .el-input__prefix .el-icon {
-        color: var(--text-color-regular) !important;
-      }
-    }
+  .ant-menu-item-selected {
+    background: var(--primary-color, #1677ff);
+    color: #fff;
   }
 }
 
